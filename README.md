@@ -1,6 +1,6 @@
 # Mathematical functions and proofs
 
-Area 8 of 9 under [ai-agent-skills](https://github.com/hussainaty/ai-agent-skills), which installs every area together.
+Area 8 of 10 under [ai-agent-skills](https://github.com/hussainaty/ai-agent-skills), which installs every area together.
 
 No skills yet.
 
