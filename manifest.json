@@ -5,7 +5,7 @@
     {
       "name": "lean-check",
       "description": "Checks that a Lean 4 proof is genuine before it is reported as proved - no sorry, admit or #exit, no new axioms, no native_decide or disabled kernel checks hidden in it, and the theorem states exactly what the user asked rather than an easier statement; with Lean installed it also compiles the file and prints the axioms every theorem depends on. Use whenever an AI (or a person) writes or edits a Lean proof, when formalising a maths result, or when the user asks \"is this proof correct\".",
-      "tree_sha256": "04d55840aedd057f58c3130a4c566b26581982a4ae8e01147b44559d5a2cb6ac"
+      "tree_sha256": "ad6d4e66b936baab599457282cee05654253382055027523065cb4b109f4d25b"
     }
   ]
 }

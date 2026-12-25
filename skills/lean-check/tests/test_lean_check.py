@@ -84,6 +84,11 @@ class Static(unittest.TestCase):
         got = [(r["status"], r["message"].split("`")[1]) for r in lc.read_axioms(log, ["t", "foo'", "N.two", "silent"], "P.lean")]
         self.assertEqual(got, [("FAIL", "t"), ("PASS", "foo'"), ("PASS", "N.two"), ("FAIL", "silent")])
 
+    def test_a_clean_theorem_does_not_vouch_for_another_with_the_same_last_name(self):
+        log = "'A.x' does not depend on any axioms\n'x' depends on axioms: [magic]\n'_private.M.0.p' does not depend on any axioms\n"
+        self.assertEqual([r["status"] for r in lc.read_axioms(log, ["A.x", "x", "p"], "M.lean")], ["PASS", "FAIL", "PASS"])
+        self.assertEqual([r["status"] for r in lc.read_axioms(log, ["B.x"], "M.lean")], ["FAIL"])
+
     def test_hidden_gaps_are_found(self):
         gap = "theorem t : 1 = 2 := by sorry\n"
         for text in ("theorem t : 1 = 2 := sorryAx _ false\n", "def q : Char := '\"'\n" + gap, "def q : Char := '\\\"'\n" + gap,

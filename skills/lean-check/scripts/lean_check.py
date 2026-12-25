@@ -157,7 +157,7 @@ def read_axioms(log: str, names: list[str], where: str) -> list[dict]:
     """One result per theorem from Lean's `#print axioms` output. A theorem Lean said nothing about is a FAIL."""
     out, seen = [], {m.group(1): m.group(2) for m in AXIOMS.finditer(log)}
     for name in names:
-        hit = next((k for k in seen if k == name or k.endswith("." + name)), None)
+        hit = name if name in seen else next((k for k in seen if k.startswith("_private.") and k.endswith("." + name)), None)
         if hit is None:
             out.append({"status": "FAIL", "id": "axioms", "where": where, "message": f"Lean gave no axiom report for `{name}`"})
             continue

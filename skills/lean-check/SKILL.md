@@ -46,7 +46,7 @@ python scripts/lean_check.py MyProject/           # every .lean file, .lake/ ski
 
 ## Measured
 
-- **Unit tests** (`tests/`, 8): every planted gap and axiom found, comments, nested comments and strings
+- **Unit tests** (`tests/`, 9): every planted gap and axiom found, comments, nested comments and strings
   ignored, statement match / change / missing, `.lake` skipped, exit codes, axiom output parsing, gaps
   hidden behind quote characters, namespaces. Two more tests compile real Lean and run only where Lean is installed (CI).
 - **Lift:** not measured yet.
