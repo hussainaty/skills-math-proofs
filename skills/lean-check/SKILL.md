@@ -49,4 +49,4 @@ python scripts/lean_check.py MyProject/           # every .lean file, .lake/ ski
 - **Unit tests** (`tests/`, 9): every planted gap and axiom found, comments, nested comments and strings
   ignored, statement match / change / missing, `.lake` skipped, exit codes, axiom output parsing, gaps
   hidden behind quote characters, namespaces. Two more tests compile real Lean and run only where Lean is installed (CI).
-- **Lift:** not measured yet.
+- **Lift** (`evals/fake-proofs`, 2026-12-25): measured with `skill-eval` on Linux, haiku, 6 runs per arm: no difference (6 of 6 both ways). A short file is easy to review by reading.
